@@ -1,0 +1,7 @@
+{
+  "doclets": {
+    "index": {
+      "aReSInit": "Initializes the aReS instance with WebSocket Server capabilities."
+    }
+  }
+}

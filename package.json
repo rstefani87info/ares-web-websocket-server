@@ -1,0 +1,27 @@
+{
+  "name": "@ares/web-websocket-server",
+  "version": "1.0.0",
+  "description": "aReS WebSocket Server Module",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules ../../../node_modules/jest/bin/jest.js"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^@ares/data/scripts$": "<rootDir>/../../http/server/__dummy__.js",
+      "^@ares/data-data$": "<rootDir>/../../http/server/__dummy__.js"
+    }
+  },
+  "author": "Roberto Stefani",
+  "license": "MIT",
+  "dependencies": {
+    "@ares/core": "workspace:^",
+    "@ares/data-arrays": "workspace:^",
+    "ws": "^8.18.0"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  }
+}

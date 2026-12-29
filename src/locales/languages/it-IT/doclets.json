@@ -1,0 +1,7 @@
+{
+  "doclets": {
+    "index": {
+      "aReSInit": "Inizializza l'istanza aReS con le funzionalità di WebSocket Server."
+    }
+  }
+}
