@@ -1,7 +1,9 @@
 import { aReSInit, Server, ServerRoute } from './index.js';
 import { ARESFeature } from '@ares/core/feature.js';
 import { jest } from '@jest/globals';
+// eslint-disable-next-line no-unused-vars
 import { WebSocketServer } from 'ws';
+// eslint-disable-next-line no-unused-vars
 import { createServer } from 'http';
 
 globalThis.tryTo = (fn, fallback) => {
@@ -48,6 +50,7 @@ describe('WebSocket Server Module', () => {
         
         it('should throw error for invalid port', () => {
             mockAReS.webSocketServerConfig = [{ port: 'invalid' }];
+            // eslint-disable-next-line max-nested-callbacks
             expect(() => aReSInit(mockAReS)).toThrow("invalidPort");
         });
     });

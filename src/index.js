@@ -65,7 +65,7 @@ export class Server extends ARESFeature {
     return this.settings.port;
   }
 
-  async execute(data, metadata) {
+  execute() {
     throw new Error("serverCannotBeExecutedDirectly");
   }
 
@@ -98,9 +98,26 @@ export class Server extends ARESFeature {
   }
 
   initRoutes() {
+    this.settings.routes = this.#normalizeRoutes(this.routes);
+
+    for (const key in this.settings.routes) {
+      const routeSetting = this.settings.routes[key];
+      const routeFeature = this.getRoute(key);
+      
+      const eventName = routeSetting.event || key;
+      this.webSocketServer.on(eventName, async (...args) => {
+          try {
+              await routeFeature.execute({ args }, { isWebSocketEvent: true, event: eventName });
+          } catch (error) {
+              // eslint-disable-next-line no-console
+              console.error(error);
+          }
+      });
+    }
+  }
+
+  #normalizeRoutes(routesSource) {
     const routesObj = {};
-    const routesSource = this.routes;
-    
     if (isIterable(routesSource)) {
       for (const route of routesSource) {
         if (route) {
@@ -118,22 +135,7 @@ export class Server extends ARESFeature {
         }
       }
     }
-    
-    this.settings.routes = routesObj;
-
-    for (const key in routesObj) {
-      const routeSetting = routesObj[key];
-      const routeFeature = this.getRoute(key);
-      
-      const eventName = routeSetting.event || key;
-      this.webSocketServer.on(eventName, async (...args) => {
-          try {
-              await routeFeature.execute({ args }, { isWebSocketEvent: true, event: eventName });
-          } catch (error) {
-              console.error(error);
-          }
-      });
-    }
+    return routesObj;
   }
 
   getRoute(routeName) {
@@ -195,9 +197,9 @@ export class ServerRoute extends ARESFeature {
    * @param {Object} [metadata={}]
    * @returns {Promise<*>}
    */
-  async execute(data, metadata = {}) {
+  execute(data, metadata = {}) {
     if (typeof metadata !== "object") {metadata = { _metadata: metadata };}
     metadata.caller = this;
-    return await super.execute(data, metadata);
+    return super.execute(data, metadata);
   }
 }
